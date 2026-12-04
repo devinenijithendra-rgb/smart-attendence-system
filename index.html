@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AttendEase | Smart Attendance Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">A</div>
+            <div>
+                <strong>AttendEase</strong>
+                <small>SMART CAMPUS</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <button class="nav-link active" data-view="dashboard">
+            <span>▦</span> Dashboard
+        </button>
+
+        <button class="nav-link" data-view="attendance">
+            <span>✓</span> Mark Attendance
+        </button>
+
+        <button class="nav-link" data-view="students">
+            <span>♙</span> Students
+        </button>
+
+        <button class="nav-link" data-view="reports">
+            <span>▤</span> Reports
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="avatar">AD</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Campus Admin</small>
+            </div>
+            <button id="resetData">↻</button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">OVERVIEW</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="top-actions">
+                <span class="today" id="todayLabel"></span>
+                <div class="top-avatar">AD</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="view active" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow light">ATTENDANCE AT A GLANCE</p>
+                    <h2>Good morning, Admin 👋</h2>
+                    <p>Here's what's happening in your classroom today.</p>
+                </div>
+
+                <div class="welcome-date" id="welcomeDate"></div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <p>Total students</p>
+                    <strong id="totalStudents">0</strong>
+                    <small>Registered students</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Present today</p>
+                    <strong id="presentToday">0</strong>
+                    <small>Marked present</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Absent today</p>
+                    <strong id="absentToday">0</strong>
+                    <small>Need follow-up</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">％</div>
+                    <p>Attendance rate</p>
+                    <strong id="attendanceRate">0%</strong>
+                    <small>Today's attendance</small>
+                </article>
+
+            </div>
+
+            <div class="content-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Today's attendance</h3>
+                            <p>Live class summary</p>
+                        </div>
+
+                        <button class="text-button" data-goto="attendance">
+                            Mark attendance →
+                        </button>
+                    </div>
+
+                    <div class="progress-wrap">
+                        <div class="progress-meta">
+                            <span>Present students</span>
+                            <strong id="progressText">0%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <span id="progressBar"></span>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="dot green-dot"></i> Present</span>
+                        <span><i class="dot orange-dot"></i> Absent</span>
+                        <span><i class="dot gray-dot"></i> Not marked</span>
+                    </div>
+
+                    <div class="summary-note" id="summaryNote">
+                        Start by marking attendance for your class.
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick actions</h3>
+                            <p>Common tasks</p>
+                        </div>
+                    </div>
+
+                    <button class="action-row" data-goto="attendance">
+                        <span class="action-icon green">✓</span>
+                        <span>
+                            <b>Mark attendance</b>
+                            <small>Record today's student status</small>
+                        </span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <button class="action-row" data-goto="students">
+                        <span class="action-icon blue">＋</span>
+                        <span>
+                            <b>Add a student</b>
+                            <small>Register a new student</small>
+                        </span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <button class="action-row" data-goto="reports">
+                        <span class="action-icon purple">▤</span>
+                        <span>
+                            <b>View reports</b>
+                            <small>Review attendance history</small>
+                        </span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                </article>
+
+            </div>
+
+            <article class="panel recent-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recently registered students</h3>
+                        <p>Your latest student records</p>
+                    </div>
+
+                    <button class="text-button" data-goto="students">
+                        View all →
+                    </button>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>ROLL NUMBER</th>
+                                <th>CLASS</th>
+                                <th>EMAIL</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentStudents"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section class="view" id="attendance">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Mark attendance</h2>
+                    <p>Select each student's status and save the class register.</p>
+                </div>
+
+                <div class="date-control">
+                    <label for="attendanceDate">Attendance date</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+            </div>
+
+            <div class="toolbar">
+
+                <input type="search" id="attendanceSearch"
+                    placeholder="Search by name or roll number...">
+
+                <select id="classFilter">
+                    <option value="All">All classes</option>
+                </select>
+
+                <div class="toolbar-spacer"></div>
+
+                <button class="button secondary" id="allPresent">
+                    Mark all present
+                </button>
+
+                <button class="button primary" id="saveAttendance">
+                    Save attendance
+                </button>
+
+            </div>
+
+            <div class="attendance-counts">
+                <span class="count-pill present-pill" id="markedPresent">0 Present</span>
+                <span class="count-pill absent-pill" id="markedAbsent">0 Absent</span>
+                <span class="count-pill unmarked-pill" id="unmarkedCount">0 Not marked</span>
+            </div>
+
+            <article class="panel table-panel">
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>ROLL NUMBER</th>
+                                <th>CLASS</th>
+                                <th>ATTENDANCE STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attendanceRows"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state hidden" id="attendanceEmpty">
+                    No students found. Add students to start taking attendance.
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="view" id="students">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Student directory</h2>
+                    <p>Manage student profiles and class details.</p>
+                </div>
+
+                <button class="button primary" id="openStudentModal">
+                    ＋ Add student
+                </button>
+            </div>
+
+            <div class="toolbar">
+
+                <input type="search" id="studentSearch"
+                    placeholder="Search students...">
+
+                <select id="studentClassFilter">
+                    <option value="All">All classes</option>
+                </select>
+
+                <div class="toolbar-spacer"></div>
+
+                <span class="muted" id="studentCount"></span>
+
+            </div>
+
+            <article class="panel table-panel">
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>ROLL NUMBER</th>
+                                <th>CLASS</th>
+                                <th>EMAIL</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentRows"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state hidden" id="studentsEmpty">
+                    No students yet. Add your first student.
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- REPORTS -->
+        <section class="view" id="reports">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Attendance reports</h2>
+                    <p>Explore attendance history and export your records.</p>
+                </div>
+
+                <button class="button primary" id="exportCsv">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="stats-grid report-stats">
+
+                <article class="stat-card">
+                    <p>Recorded sessions</p>
+                    <strong id="totalSessions">0</strong>
+                    <small>Dates with saved attendance</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Average attendance</p>
+                    <strong id="averageRate">0%</strong>
+                    <small>Across recorded sessions</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Students tracked</p>
+                    <strong id="trackedStudents">0</strong>
+                    <small>In the directory</small>
+                </article>
+
+            </div>
+
+            <article class="panel table-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Attendance history</h3>
+                        <p>Daily student attendance records</p>
+                    </div>
+
+                    <input class="report-filter" type="date" id="reportDateFilter">
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>STUDENT</th>
+                                <th>ROLL NUMBER</th>
+                                <th>CLASS</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportRows"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state hidden" id="reportsEmpty">
+                    No attendance records found.
+                </div>
+
+            </article>
+
+        </section>
+
+        <footer>
+            AttendEase · Smart Attendance Management System
+            <span>Web Technology Mini Project</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div class="modal-backdrop hidden" id="studentModal">
+
+    <form class="modal" id="studentForm">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">STUDENT DIRECTORY</p>
+                <h2 id="modalTitle">Add student</h2>
+            </div>
+
+            <button type="button" class="close-button" id="closeModal">×</button>
+        </div>
+
+        <input type="hidden" id="editStudentId">
+
+        <label>
+            Full name
+            <input id="studentName" required placeholder="Enter student name">
+        </label>
+
+        <div class="form-row">
+
+            <label>
+                Roll number
+                <input id="studentRoll" required placeholder="Enter roll number">
+            </label>
+
+            <label>
+                Class / Section
+                <input id="studentClass" required placeholder="Enter class">
+            </label>
+
+        </div>
+
+        <label>
+            Email address
+            <input id="studentEmail" type="email" placeholder="student@example.com">
+        </label>
+
+        <div class="modal-actions">
+
+            <button type="button" class="button secondary" id="cancelModal">
+                Cancel
+            </button>
+
+            <button type="submit" class="button primary">
+                Save student
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- APPLICATION JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
